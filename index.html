@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FEF880">
+  <title>Who's That?</title>
+  <meta name="claude:search" content="A pass-the-phone party game for 3 or more players, similar to Imposter, Undercover or Spyfall, with Malayalam words written in English letters. Everyone slides up a card to see the secret word except the imposter, then the group gives clues and votes. Bright yellow, blue and red with cartoon sticker characters.">
+  <link rel="preload" as="image" href="faces/1.svg">
+  <link rel="preload" as="image" href="faces/2.svg">
+  <link rel="preload" as="image" href="faces/3.svg">
+  <link rel="preload" as="image" href="faces/4.svg">
+  <link rel="preload" as="image" href="faces/5.svg">
+  <link rel="preload" as="image" href="faces/6.svg">
+  <link rel="preload" as="image" href="faces/7.svg">
+  <link rel="preload" as="image" href="faces/8.svg">
+  <link rel="preload" as="image" href="faces/9.svg">
+  <link rel="icon" href="faces/6.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="decor" aria-hidden="true">
+    <svg class="d1" viewBox="0 0 120 120"><path d="M60-10V40Q60 90 20 90T-20 50" fill="none" stroke="#F3003B" stroke-width="30"/></svg>
+    <svg class="d2" viewBox="-20 -20 46 46" stroke-linecap="round"><path d="M9 9L20 20" stroke="#071A45" stroke-width="11"/><path d="M10 10L20 20" stroke="#F3003B" stroke-width="5"/><circle r="12" fill="#FFF" stroke="#071A45" stroke-width="8"/><circle r="12" fill="#FFF" stroke="#007FFE" stroke-width="3.500"/><path d="M-6-1Q-5-6 0-6" fill="none" stroke="#007FFE" stroke-width="2.500"/></svg>
+    <svg class="d3" viewBox="-20 -20 40 40"><path d="M0-15Q2-15 3.500-11L6-5L13-4Q17-3 14 0L9 5L10 12Q10 16 6 14L0 11L-6 14Q-10 16-10 12L-9 5L-14 0Q-17-3-13-4L-6-5L-3.500-11Q-2-15 0-15Z" fill="#F3003B" stroke="#071A45" stroke-width="2.500" stroke-linejoin="round"/></svg>
+    <svg class="d4" viewBox="0 0 160 120"><path d="M-10 90Q10 20 50 40T90 90T170 60" fill="none" stroke="#FFDA1C" stroke-width="28" stroke-linecap="round"/></svg>
+    <svg class="d5" viewBox="-20 -20 40 40"><path d="M0-15Q2-15 3.500-11L6-5L13-4Q17-3 14 0L9 5L10 12Q10 16 6 14L0 11L-6 14Q-10 16-10 12L-9 5L-14 0Q-17-3-13-4L-6-5L-3.500-11Q-2-15 0-15Z" fill="#007FFE" stroke="#071A45" stroke-width="2.500" stroke-linejoin="round"/></svg>
+  </div>
+
+  <!-- game.js draws every screen in here -->
+  <main id="app"></main>
+
+  <dialog id="help" aria-labelledby="help-title">
+    <h2 id="help-title">How to play</h2>
+    <ol>
+      <li>Pass the phone around. Slide your card up to peek at the secret word.</li>
+      <li>The imposter gets no word and has to bluff!</li>
+      <li>Each player gives a one-word clue.</li>
+      <li>Argue it out, then vote for one suspect.</li>
+      <li>A caught imposter gets one guess at the word.</li>
+    </ol>
+    <p>Now and then there's a twist. Trust nobody!</p>
+    <form method="dialog"><button class="btn">Got it</button></form>
+  </dialog>
+
+  <dialog id="quit" aria-labelledby="quit-title">
+    <h2 id="quit-title">End this game?</h2>
+    <p>You'll lose the scores from this game.</p>
+    <form method="dialog" class="stack">
+      <button class="btn" value="stay">Keep playing</button>
+      <button class="btn quiet" value="quit">End game</button>
+    </form>
+  </dialog>
+
+  <script src="words.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
